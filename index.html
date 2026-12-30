@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Guru Bu Tania — Dashboard Mengajar</title>
+<meta name="claude:search" content="Dashboard kerja harian untuk guru SD dan koordinator kurikulum, dengan sepuluh modul: beranda agenda dan to-do, perencanaan mengajar, manajemen kelas dan presensi, pusat asesmen, kontrol kurikulum, pengembangan guru, perpustakaan sumber belajar, analitik sekolah, manajemen program, dan asisten AI. Tampilannya lembut bernuansa krem-peach dengan kartu membulat, sidebar pastel, dan grafik sederhana. Mirip aplikasi produktivitas guru atau teacher planner digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <button class="side-close" id="sideClose" aria-label="Tutup menu">✕</button>
+      <div class="avatar-wrap">
+        <div class="avatar" id="sideAvatar">👩‍🏫</div>
+      </div>
+      <p class="hi">Hai, <span id="sideName">Bu Tania</span>! 👋</p>
+      <p class="hi-sub" id="sideRole">Guru Kelas 6</p>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Menu utama"></nav>
+
+    <div class="side-bottom">
+      <button class="btn ghost install-btn" id="btnInstall" hidden></button>
+      <div class="promo">
+        <div class="promo-ico">🌱</div>
+        <p class="promo-t">Semester 2</p>
+        <p class="promo-s" id="promoSub">TP 2026/2027</p>
+        <button class="promo-btn" data-go="kurikulum">Lihat Kaldik</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+      <div class="page-title">
+        <h1 id="pageTitle">Beranda</h1>
+        <p id="pageSub">Pusat informasi pekerjaan sehari-hari</p>
+      </div>
+      <div class="search">
+        <span aria-hidden="true">🔎</span>
+        <input id="globalSearch" type="search" placeholder="Cari murid, soal, modul, program…" aria-label="Pencarian global">
+      </div>
+      <button class="icon-btn" id="btnTheme" title="Ganti tema" aria-label="Ganti tema">🌙</button>
+      <button class="icon-btn bell" id="btnBell" title="Pengingat" aria-label="Pengingat">🔔<span class="dot" id="bellDot" hidden></span></button>
+      <button class="icon-btn" id="btnData" title="Cadangan data (semua perubahan tersimpan otomatis)" aria-label="Cadangan data">📦</button>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+    <footer class="foot">Data tersimpan di peramban & akun Claude Ibu · <button class="linkish" id="footBackup">Cadangkan / pulihkan</button></footer>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+</div>
+
+<div id="searchPanel" class="search-panel" hidden></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+<script src="js/kaldik.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views-a.js"></script>
+<script src="js/views-b.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
